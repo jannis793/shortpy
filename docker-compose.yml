@@ -1,0 +1,17 @@
+services:
+  shortpy:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SHORTPY_BASE_URL: http://localhost:8000
+      SHORTPY_DATABASE_URL: sqlite:////data/shortpy.db
+      SHORTPY_ENV: production
+      SHORTPY_RATE_LIMIT: 30/minute
+    volumes:
+      - shortpy-data:/data
+    restart: unless-stopped
+
+volumes:
+  shortpy-data:
+
