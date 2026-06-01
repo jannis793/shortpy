@@ -1,0 +1,144 @@
+:root {
+  color-scheme: light;
+  --ink: #172033;
+  --muted: #5f6f89;
+  --line: #d9e2ee;
+  --panel: #ffffff;
+  --accent: #116149;
+  --accent-dark: #0b4334;
+  --surface: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #e7f4ef 0, transparent 34rem), var(--surface);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.shell {
+  width: min(1040px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 72px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 48px;
+  align-items: center;
+}
+
+.brand {
+  margin: 0 0 24px;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+h1 {
+  margin: 0;
+  max-width: 680px;
+  font-size: clamp(3rem, 8vw, 5.8rem);
+  line-height: 0.94;
+}
+
+.lede {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgb(23 32 51 / 12%);
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  padding: 13px 14px;
+}
+
+input:focus {
+  outline: 3px solid rgb(17 97 73 / 18%);
+  border-color: var(--accent);
+}
+
+button {
+  margin-top: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  padding: 14px 18px;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+.error {
+  margin: 18px 0 0;
+  color: #a33b24;
+  font-weight: 700;
+}
+
+.result {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.result span {
+  display: block;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.result a {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.result p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 820px) {
+  .shell {
+    grid-template-columns: 1fr;
+    padding: 40px 0;
+  }
+}
+

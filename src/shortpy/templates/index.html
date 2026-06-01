@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>shortpy</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="brand">shortpy</p>
+        <h1>Short links you can host anywhere.</h1>
+        <p class="lede">Create durable short URLs, redirect with HTTP 301, and inspect click activity from one tiny FastAPI service.</p>
+      </section>
+
+      <section class="panel">
+        <form method="post" action="/" class="form">
+          <label for="target_url">Destination URL</label>
+          <input id="target_url" name="target_url" type="url" placeholder="https://example.com/long/path" required />
+
+          <label for="custom_code">Custom code</label>
+          <input id="custom_code" name="custom_code" type="text" placeholder="optional, e.g. launch" pattern="[A-Za-z0-9_-]{3,32}" />
+
+          <button type="submit">Create short link</button>
+        </form>
+
+        {% if error %}
+          <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if created %}
+          <div class="result">
+            <span>Ready</span>
+            <a href="{{ created.short_url }}">{{ created.short_url }}</a>
+            <p>{{ created.target_url }}</p>
+          </div>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
+
