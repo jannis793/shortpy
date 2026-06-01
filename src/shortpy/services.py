@@ -8,6 +8,13 @@ from sqlalchemy.orm import Session
 from shortpy.models import Click, Link
 
 ALPHABET = string.ascii_letters + string.digits
+RESERVED_CODES = {
+    "api",
+    "docs",
+    "openapi.json",
+    "redoc",
+    "static",
+}
 
 
 class ShortCodeTakenError(ValueError):
@@ -36,6 +43,8 @@ def create_link(
     custom_code: str | None = None,
 ) -> Link:
     if custom_code:
+        if custom_code.lower() in RESERVED_CODES:
+            raise ShortCodeTakenError(f"Short code '{custom_code}' is reserved.")
         if get_link(db, custom_code) is not None:
             raise ShortCodeTakenError(f"Short code '{custom_code}' is already in use.")
         code = custom_code

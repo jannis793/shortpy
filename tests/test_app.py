@@ -1,10 +1,10 @@
 from collections.abc import Generator
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
+from starlette.testclient import TestClient
 
 from shortpy.config import Settings, get_settings
 from shortpy.database import get_db
@@ -64,15 +64,25 @@ def test_create_short_link_and_read_stats(client: TestClient) -> None:
 def test_custom_code_conflict_returns_409(client: TestClient) -> None:
     first = client.post(
         "/api/links",
-        json={"target_url": "https://example.com/one", "custom_code": "docs"},
+        json={"target_url": "https://example.com/one", "custom_code": "launch"},
     )
     second = client.post(
         "/api/links",
-        json={"target_url": "https://example.com/two", "custom_code": "docs"},
+        json={"target_url": "https://example.com/two", "custom_code": "launch"},
     )
 
     assert first.status_code == 201
     assert second.status_code == 409
+
+
+def test_reserved_custom_code_returns_409(client: TestClient) -> None:
+    response = client.post(
+        "/api/links",
+        json={"target_url": "https://example.com/docs", "custom_code": "docs"},
+    )
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == "Short code 'docs' is reserved."
 
 
 def test_redirect_records_click_analytics(client: TestClient) -> None:
@@ -89,6 +99,13 @@ def test_redirect_records_click_analytics(client: TestClient) -> None:
     stats = client.get(f"/api/links/{created['code']}").json()
     assert stats["clicks"] == 1
     assert stats["recent_clicks"][0]["user_agent"] == "pytest"
+
+
+def test_unknown_short_code_returns_404(client: TestClient) -> None:
+    response = client.get("/missing", follow_redirects=False)
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Short link not found."
 
 
 def test_rejects_invalid_urls(client: TestClient) -> None:

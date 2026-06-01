@@ -1,8 +1,12 @@
 # shortpy
 
+[![CI](https://github.com/jannis793/shortpy/actions/workflows/ci.yml/badge.svg)](https://github.com/jannis793/shortpy/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+
 shortpy is a small, self-hosted URL shortener built with FastAPI and SQLite. It gives you durable short links, HTTP 301 redirects, a clean web UI, OpenAPI docs, rate limiting, Docker support, and click analytics without needing an external service.
 
-![shortpy web UI screenshot placeholder](docs/assets/shortpy-ui-placeholder.svg)
+![shortpy web UI screenshot](docs/assets/shortpy-ui.png)
 
 ## Features
 
@@ -14,6 +18,7 @@ shortpy is a small, self-hosted URL shortener built with FastAPI and SQLite. It 
 - Simple responsive web UI
 - API-first design for automation
 - Rate limiting for link creation
+- Reserved route protection so generated links do not collide with `/docs`, `/api`, or static assets
 - Docker and Docker Compose deployment
 - pytest + httpx/FastAPI TestClient coverage
 - GitHub Actions CI for linting and tests
@@ -54,19 +59,19 @@ Create a custom short code:
 ```bash
 curl -X POST http://localhost:8000/api/links \
   -H "Content-Type: application/json" \
-  -d '{"target_url":"https://example.com/docs","custom_code":"docs"}'
+  -d '{"target_url":"https://example.com/docs","custom_code":"launch"}'
 ```
 
 Read analytics:
 
 ```bash
-curl http://localhost:8000/api/links/docs
+curl http://localhost:8000/api/links/launch
 ```
 
 Redirect:
 
 ```bash
-curl -I http://localhost:8000/docs
+curl -I http://localhost:8000/launch
 ```
 
 ## Environment Variables
@@ -100,8 +105,12 @@ The app also creates missing tables at startup for lightweight self-hosted deplo
 ```bash
 python -m pip install -e ".[dev]"
 ruff check .
+alembic upgrade head
 pytest --cov=shortpy --cov-report=term-missing
 ```
+
+Before opening a pull request, run linting and tests locally and include any behavior changes in the README or tests.
+CI and Docker builds use `constraints.txt` to keep dependency resolution reproducible; regenerate it after intentional dependency upgrades.
 
 ## Project Structure
 
@@ -122,6 +131,11 @@ src/shortpy/
 - Persist the SQLite database file with a host mount or Docker volume.
 - Consider a reverse proxy such as Caddy, Traefik, or nginx for TLS and access logs.
 - For high-write workloads, move from SQLite to PostgreSQL using the same SQLAlchemy model layer.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, testing, and pull request expectations.
+Changes are tracked in [CHANGELOG.md](CHANGELOG.md), and dependency updates are monitored through Dependabot.
 
 ## License
 

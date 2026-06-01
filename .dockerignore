@@ -1,0 +1,14 @@
+.coverage
+.env
+.git
+.pytest_cache
+.ruff_cache
+.venv
+__pycache__
+*.py[cod]
+*.sqlite
+*.sqlite3
+build
+dist
+htmlcov
+shortpy.db
