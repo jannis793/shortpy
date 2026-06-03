@@ -16,8 +16,8 @@ fastapi==0.136.3
 greenlet==3.5.1
 h11==0.16.0
 httptools==0.8.0
-httpx2==2.2.0
-idna==3.17
+httpx2==2.3.0
+idna==3.18
 iniconfig==2.3.0
 Jinja2==3.1.6
 limits==5.8.0
@@ -27,7 +27,7 @@ packaging==26.2
 pluggy==1.6.0
 pydantic==2.13.4
 pydantic-settings==2.14.1
-pydantic_core==2.46.4
+pydantic_core==2.47.0
 Pygments==2.20.0
 pytest==9.0.3
 pytest-cov==7.1.0
